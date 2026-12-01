@@ -1,29 +1,5 @@
-Classification: Ranking Is Not Calibration
+The dashboard shows an 8.03% increase, but the true consumer average actually decreased by 1.13%.
 
-Objective
+The main problem is that large B2B orders and cancelled orders were included in Year 2. After removing orders above $500, the Year 2 average becomes 56.80, which is much closer to the true value of 56.15.
 
-I wanted to see if a model with a good AUC also gives accurate default probabilities.
-
-Methodology
-
-Simulated 8,000 loans and fitted a logistic regression and a random forest.
-
-Compared AUC, Brier scores, and reliability diagrams.
-
-Trained another random forest using a balanced sample.
-
-Applied Platt scaling and isotonic regression.
-
-Compared decision costs before and after calibration.
-
-Calculated the expected calibration error and completed src/classify_tools.py.
-
-Key Findings
-
-The logistic model had an AUC of 0.8389, and the random forest had an AUC of 0.8232. The highest predicted probability from the forest was 0.735.
-
-The balanced forest had an AUC of 0.8249, but its average predicted default rate was 38.8%, compared to the actual rate of 13.3%.
-
-After Platt scaling, the Brier score decreased from 0.1710 to 0.0930, while the AUC stayed the same. The cost per 1,000 decisions decreased from 791.7 to 508.3. The calibration error also dropped from 0.2613 to 0.0242.
-
-I learned that a model can rank borrowers well but still give inaccurate probabilities.
+I think this correction is reasonable, but it is not perfect because some cancelled orders are still included. Before using this rule in a real dashboard, I would want to know whether any real consumer orders can be above $500.
